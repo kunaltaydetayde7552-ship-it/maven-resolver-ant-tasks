@@ -41,7 +41,10 @@ For a complete example build script, see the `build.xml` file in the project sou
 ## Settings
 
 The Ant tasks use the standard [Apache Maven `settings.xml` file](/settings.html).
-By default, the tasks read user settings from the `${user.home}/.m2/settings.xml` file.
+For user settings, the tasks first look for `${user.home}/.ant/settings.xml`. If that file does
+not exist, they fall back to `${user.home}/.m2/settings.xml`, which is Maven's usual user settings
+location. This lets an Ant build keep settings separate from Maven while retaining the familiar
+fallback when no Ant-specific settings are present.
 
 For global settings, the tasks try the following paths in order:
 
